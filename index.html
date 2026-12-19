@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature Scale Converter</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#f4f7fb;color:#17233b}main{max-width:720px;margin:40px auto;padding:28px;background:#fff;border-radius:16px;box-shadow:0 8px 30px #0002}label{display:block;margin:14px 0 6px;font-weight:650}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #b8c4d6;border-radius:9px}button{margin-top:18px;padding:12px 18px;border:0;border-radius:9px;background:#1456c8;color:#fff;font-weight:700;cursor:pointer}#out{margin-top:20px;padding:16px;background:#eaf1ff;border-radius:10px;line-height:1.7}.note{color:#52627c}</style>
+</head>
+<body><main>
+<h1>Temperature Scale Converter</h1>
+<p>Convert a temperature between Celsius, Fahrenheit and kelvin.</p>
+<label>Temperature <input id="v" type="number" step="any" value="25"></label>
+<label>From <select id="from"><option value="c">Celsius (°C)</option><option value="f">Fahrenheit (°F)</option><option value="k">kelvin (K)</option></select></label>
+<button id="go">Convert</button>
+<div id="out" aria-live="polite"></div>
+<p class="note">°F = °C × 9/5 + 32 · K = °C + 273.15</p>
+</main>
+<script>
+document.getElementById('go').onclick=()=>{const v=parseFloat(document.getElementById('v').value),u=document.getElementById('from').value;if(isNaN(v)){document.getElementById('out').textContent='Enter a temperature.';return;}const c=u==='c'?v:u==='f'?(v-32)*5/9:v-273.15;document.getElementById('out').innerHTML=`Celsius = <strong>${c.toFixed(2)} °C</strong><br>Fahrenheit = <strong>${(c*9/5+32).toFixed(2)} °F</strong><br>kelvin = <strong>${(c+273.15).toFixed(2)} K</strong>`;};
+document.getElementById('go').click();
+</script></body></html>
